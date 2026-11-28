@@ -27,7 +27,9 @@
                     <article class="project-card">
 
                         <h3>
-                            <%= project.title %>
+                            <a href="/project/<%= project.project_id %>">
+                                <%= project.title %>
+                            </a>
                         </h3>
 
                         <p>
@@ -43,7 +45,9 @@
 
                         <p>
                             <strong>Organization:</strong>
-                            <%= project.organization_name %>
+                            <a href="/organization/<%= project.organization_id %>">
+                                <%= project.organization_name %>
+                            </a>
                         </p>
 
                         <p>
