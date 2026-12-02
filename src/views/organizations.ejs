@@ -1,63 +1,61 @@
-
 <%- include('partials/header') %>
 
-<main class="content-page">
+    <main class="content-page">
 
-    <section class="page-intro">
-        <p class="eyebrow">WORKING TOGETHER</p>
+        <section class="page-intro">
+            <p class="eyebrow">WORKING TOGETHER</p>
 
-        <h1><%= title %></h1>
+            <h1>
+                <%= title %>
+            </h1>
 
-        <p>
-            Meet our partner organizations working to make
-            a positive difference in communities around the world.
-        </p>
-    </section>
+            <p>
+                Meet our partner organizations working to make
+                a positive difference in communities around the world.
+            </p>
+        </section>
 
-    <section class="organizations-section">
+        <section class="organizations-section">
 
-        <h2>Our Partner Organizations</h2>
+            <h2>Our Partner Organizations</h2>
 
-        <% if (organizations.length > 0) { %>
+            <% if (organizations.length> 0) { %>
 
-            <div class="organization-grid">
+                <div class="organization-grid">
 
-                <% organizations.forEach((organization) => { %>
+                    <% organizations.forEach((organization)=> { %>
 
-                    <article class="organization-card">
+                        <article class="organization-card">
 
-                        <img
-                            src="/images/<%= organization.logo_filename %>"
-                            alt="<%= organization.name %> logo"
-                            loading="lazy"
-                        >
+                            <img src="/images/<%= organization.logo_filename %>" alt="<%= organization.name %> logo"
+                                loading="lazy">
 
-                        <h3>
-                            <%= organization.name %>
-                        </h3>
+                            <h3>
+                                <%= organization.name %>
+                            </h3>
 
-                        <p>
-                            <%= organization.description %>
-                        </p>
+                            <p>
+                                <%= organization.description %>
+                            </p>
 
-                        <a href="mailto:<%= organization.contact_email %>">
-                            <%= organization.contact_email %>
-                        </a>
+                            <a href="mailto:<%= organization.contact_email %>">
+                                <%= organization.contact_email %>
+                            </a>
 
-                    </article>
+                        </article>
 
-                <% }) %>
+                        <% }) %>
 
-            </div>
+                </div>
 
-        <% } else { %>
+                <% } else { %>
 
-            <p>No organizations are currently available.</p>
+                    <p>No organizations are currently available.</p>
 
-        <% } %>
+                    <% } %>
 
-    </section>
+        </section>
+        <p><a href="/new-organization">Add a new organization</a></p>
+    </main>
 
-</main>
-
-<%- include('partials/footer') %>
+    <%- include('partials/footer') %>
