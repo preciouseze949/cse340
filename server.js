@@ -6,6 +6,8 @@ import { testConnection } from './src/models/db.js';
 // import { getAllProjects } from './src/models/projects.js';
 // import { getAllCategories } from './src/models/categories.js';
 import router from './src/routes.js';
+import session from 'express-session';
+import flash from './src/middleware/flash.js';
 
 // Define the application environment
 const NODE_ENV = process.env.NODE_ENV?.toLowerCase() || 'production';
@@ -26,6 +28,17 @@ app.use(express.json());
 // Serve static files from the public directory
 app.use(express.static(path.join(__dirname, 'public')));
 
+const SESSION_SECRET = process.env.SESSION_SECRET;
+// Set up session management
+app.use(session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    cookie: { maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
+}));
+
+// Use flash message middleware
+app.use(flash);
 // Middleware to log all incoming requests
 app.use((req, res, next) => {
     if (NODE_ENV === 'development') {
@@ -49,21 +62,6 @@ app.set('views', path.join(__dirname, 'src/views'));
  * Routes
  */
 
-
-
-
-
-
-
-
-// Categories page
-
-
-
-// app.get('/', (req, res) => {
-//     res.send('Hello from Mrpee himself!');
-// });
-
 app.listen(PORT, async () => {
     try {
         await testConnection();
@@ -77,6 +75,7 @@ app.listen(PORT, async () => {
 
 // Use the imported router to handle routes
 app.use(router);
+
 
 // Catch-all route for 404 errors
 app.use((req, res, next) => {
